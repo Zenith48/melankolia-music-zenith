@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sagopa Kajmer'in resmi web sitesi. Konserler, haberler ve güncel bilgiler için takipte kalın.">
+    <meta name="keywords" content="Sagopa Kajmer, rap, türkçe rap, konser, melankolia, müzik">
+    <meta name="author" content="Melankolia">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.melankolia.com.tr/">
+    <meta property="og:title" content="Melankolia - Sagopa Kajmer Resmi Web Sitesi">
+    <meta property="og:description" content="Sagopa Kajmer'in resmi web sitesi. Konserler, haberler ve güncel bilgiler için takipte kalın.">
+    <meta property="og:image" content="img/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.melankolia.com.tr/">
+    <meta property="twitter:title" content="Melankolia - Sagopa Kajmer Resmi Web Sitesi">
+    <meta property="twitter:description" content="Sagopa Kajmer'in resmi web sitesi. Konserler, haberler ve güncel bilgiler için takipte kalın.">
+    <meta property="twitter:image" content="img/og-image.jpg">
+
+    <title>Melankolia - Sagopa Kajmer Resmi Web Sitesi</title>
+    <link rel="canonical" href="https://www.melankolia.com.tr/">
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .albums-section {
+            padding: 0 40px;
+            max-width: 100%;
+            box-sizing: border-box;
+        }
+        
+        .carousel-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 60px;
+            box-sizing: border-box;
+        }
+        .carousel {
+            display: flex;
+            overflow-x: hidden;
+            scroll-snap-type: x mandatory;
+            gap: 20px;
+            width: 100%;
+            padding: 20px 0;
+            scroll-behavior: smooth;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .carousel::-webkit-scrollbar {
+            display: none;
+        }
+        .carousel-item {
+            flex: 0 0 calc(25% - 15px);
+            scroll-snap-align: start;
+            margin: 0;
+        }
+        .carousel-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 15px;
+            cursor: pointer;
+            font-size: 18px;
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+
+        .carousel-button:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .carousel-button.prev {
+            left: 10px;
+        }
+
+        .carousel-button.next {
+            right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar" aria-label="Ana navigasyon">
+            <div>
+                <div class="nav-logo">
+                    <a href="/" title="Melankolia Ana Sayfa">
+                        <img src="img/logo.png" alt="Melankolia Logo" width="200" height="45">
+                    </a>
+                </div>
+                
+                <div class="nav-links">
+                    <a href="/" title="Ana Sayfa">Anasayfa</a>
+                    <a href="/konserler.html" title="Sagopa Kajmer Konser Tarihleri">Konserler</a>
+                    <a href="/sagopa-kajmer.html" title="Sagopa Kajmer Hakkında">Sagopa Kajmer</a>
+                    <a href="/haberler.html" title="Güncel Haberler">Haberler</a>
+                    <a href="/iletisim.html" title="İletişim Bilgileri">İletişim</a>
+                </div>
+                
+                <div class="social-links" aria-label="Sosyal medya bağlantıları">
+                    <a href="https://twitter.com/sagopakajmerr" class="social-icon twitter" title="Twitter'da Takip Et" rel="noopener noreferrer" target="_blank">
+                        <i class="fab fa-twitter" aria-hidden="true"></i>
+                        <span class="sr-only">Twitter</span>
+                    </a>
+                    <a href="https://youtube.com/sagopakajmer" class="social-icon youtube" title="YouTube Kanalına Abone Ol" rel="noopener noreferrer" target="_blank">
+                        <i class="fab fa-youtube" aria-hidden="true"></i>
+                        <span class="sr-only">YouTube</span>
+                    </a>
+                    <a href="https://spotify.com/sagopakajmer" class="social-icon spotify" title="Spotify'da Takip Et" rel="noopener noreferrer" target="_blank">
+                        <i class="fab fa-spotify" aria-hidden="true"></i>
+                        <span class="sr-only">Spotify</span>
+                    </a>
+                    <a href="https://instagram.com/sagopakajmer" class="social-icon instagram" title="Instagram'da Takip Et" rel="noopener noreferrer" target="_blank">
+                        <i class="fab fa-instagram" aria-hidden="true"></i>
+                        <span class="sr-only">Instagram</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main>
+
+        <section class="hero-video">
+            <div class="video-container">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/oCtYxlu1udg?si=G5G4661Ixkrb6XaS" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+        </section>
+        <section class="albums-section">
+            <h2 class="section-title">Albümler ve Single'lar</h2>
+            <div class="carousel-container">
+                <button class="carousel-button prev" aria-label="Önceki">&#10094;</button>
+                <div class="carousel">
+                    <div class="carousel-item">
+                        <img src="img/albums/366-gun.jpg" alt="366 Gün">
+                        <div class="album-info">
+                            <h3>366 Gün</h3>
+                            <p>2020</p>
+                            <a href="#">Albüme Git</a>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="img/albums/ahmak-islatan-2017.jpg" alt="Ahmak Islatan">
+                        <div class="album-info">
+                            <h3>Ahmak Islatan</h3>
+                            <p>2017</p>
+                            <a href="#">Albüme Git</a>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="img/albums/ahmak-islatan.jpg" alt="Ahmak Islatan">
+                        <div class="album-info">
+                            <h3>Ahmak Islatan</h3>
+                            <p>2016</p>
+                            <a href="#">Albüme Git</a>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="img/albums/avutsun-bahaneler.jpg" alt="Avutsun Bahaneler">
+                        <div class="album-info">
+                            <h3>Avutsun Bahaneler</h3>
+                            <p>2015</p>
+                            <a href="#">Albüme Git</a>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="img/albums/guvensiz-insanlar.jpg" alt="Güvensiz İnsanlar">
+                        <div class="album-info">
+                            <h3>Güvensiz İnsanlar</h3>
+                            <p>2014</p>
+                            <a href="#">Albüme Git</a>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="img/albums/kits.jpg" alt="KİTS">
+                        <div class="album-info">
+                            <h3>KİTS</h3>
+                            <p>2013</p>
+                            <a href="#">Albüme Git</a>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="img/albums/kalp-hastasi.jpg" alt="Kalp Hastası">
+                        <div class="album-info">
+                            <h3>Kalp Hastası</h3>
+                            <p>2012</p>
+                            <a href="#">Albüme Git</a>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="img/albums/saydam-goruntuleri.jpg" alt="Saydam Görüntüleri">
+                        <div class="album-info">
+                            <h3>Saydam Görüntüleri</h3>
+                            <p>2011</p>
+                            <a href="#">Albüme Git</a>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-button next" aria-label="Sonraki">&#10095;</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <p>&copy; 2023 Melankolia. Tüm hakları saklıdır.</p>
+            <div class="footer-links">
+                <a href="/iletisim">İletişim</a>
+                <a href="/kullanim-sartlari">Kullanım Şartları</a>
+                <a href="/gizlilik-politikasi">Gizlilik Politikası</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const carousel = document.querySelector('.carousel');
+            const prevButton = document.querySelector('.carousel-button.prev');
+            const nextButton = document.querySelector('.carousel-button.next');
+            const itemCount = document.querySelectorAll('.carousel-item').length;
+            const visibleItems = 4;
+
+            let currentIndex = 0;
+
+            nextButton.addEventListener('click', () => {
+                if (currentIndex + visibleItems < itemCount) {
+                    currentIndex += visibleItems;
+                    carousel.scrollTo({
+                        left: carousel.offsetWidth * (currentIndex / visibleItems),
+                        behavior: 'smooth'
+                    });
+                }
+            });
+
+            prevButton.addEventListener('click', () => {
+                if (currentIndex - visibleItems >= 0) {
+                    currentIndex -= visibleItems;
+                    carousel.scrollTo({
+                        left: carousel.offsetWidth * (currentIndex / visibleItems),
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

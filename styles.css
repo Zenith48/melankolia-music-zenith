@@ -1,0 +1,660 @@
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #000;
+  color: #fff;
+  font-family: 'Roboto', sans-serif;
+  overflow-x: hidden;
+}
+
+.navbar {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  background-color: #000;
+  border-bottom: 1px solid #333;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  transition: top 0.3s ease;
+}
+
+.navbar > div {
+  max-width: 1400px;
+  width: 100%;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+}
+
+.nav-logo {
+  width: 200px;
+}
+
+.nav-logo img {
+  height: 45px;
+  object-fit: contain;
+}
+
+.nav-links {
+  display: flex;
+  gap: 3rem;
+  margin: 0 2rem;
+}
+
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 400;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #888;
+}
+
+.social-links {
+  width: 200px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 1.5rem;
+}
+
+.social-icon {
+  color: #fff;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+}
+
+/* Sosyal medya ikonları için hover renkleri */
+.twitter:hover {
+  color: #1DA1F2;
+}
+
+.youtube:hover {
+  color: #FF0000;
+}
+
+.spotify:hover {
+  color: #1DB954;
+}
+
+.instagram:hover {
+  color: #E4405F;
+}
+
+/* Ekran okuyucular için gizli metin */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+.content-wrapper {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 70px;
+    max-width: 100%;
+    width: 100%;
+    padding: 0 1rem;
+    box-sizing: border-box;
+}
+
+.about-section, .albums {
+    width: 50%;
+    height: auto;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+
+.albums-content {
+    padding: 20px;
+}
+
+.albums-tittle {
+    color: white;
+}
+
+.albums-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+[class^="albums-card-"] {
+    width: 200px;
+    height: 200px;
+    display: block;
+}
+
+[class^="albums-card-"] img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-video {
+    width: 100%;
+    background-color: #000;
+    margin-top: 70px;
+}
+
+.video-container {
+    position: relative;
+    width: 100%;
+    height: 60vh;
+    overflow: hidden;
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.albums-section {
+    display: block;
+    width: 100vw;
+    padding: 4rem 0;
+    background-color: #000;
+    margin: 0;
+    margin-right: 15px;
+    margin-left: 15px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.carousel-container {
+    position: relative;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.carousel {
+    display: flex;
+    gap: 20px;
+    padding: 0 20px;
+    margin: 0;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    cursor: grab;
+}
+
+.carousel:active {
+    cursor: grabbing;
+}
+
+.carousel-item {
+    flex: 0 0 300px;
+    position: relative;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border-radius: 10px;
+    overflow: hidden;
+    width: 300px;
+    height: 300px;
+}
+
+.carousel-item:hover img {
+    filter: brightness(0.3);
+    transform: scale(1.05);
+}
+
+.carousel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.album-info {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: #fff;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    width: 100%;
+    padding: 1rem;
+}
+
+.carousel-item:hover .album-info {
+    opacity: 1;
+}
+
+.album-info h3 {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.album-info p {
+    margin: 0;
+    font-size: 1rem;
+    opacity: 0.9;
+    margin-bottom: 1rem;
+}
+
+.album-info a {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border: 2px solid white;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.album-info a:hover {
+    background: white;
+    color: black;
+}
+
+.carousel-button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.carousel-button:hover {
+    background: rgba(128, 128, 128, 0.8);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.prev {
+    left: 1rem;
+}
+
+.next {
+    right: 1rem;
+}
+
+.site-footer {
+    background-color: #111;
+    color: #fff;
+    padding: 1.5rem 0;
+    text-align: center;
+}
+
+.footer-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.footer-links {
+    margin-top: 1rem;
+}
+
+.footer-links a {
+    color: #fff;
+    text-decoration: none;
+    margin: 0 1rem;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: #888;
+}
+
+.page-title {
+    text-align: center;
+    font-size: 3rem;
+    margin: 2rem 0;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Konserler sayfası için stiller */
+.concerts-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem;
+    padding: 4rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.concert-card {
+    display: grid;
+    grid-template-columns: 40% 60%;
+    background: #222;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    width: 100%;
+}
+
+.concert-card:hover {
+    transform: scale(1.03);
+}
+
+.concert-image {
+    position: relative;
+    aspect-ratio: 1;
+    width: 100%;
+}
+
+.concert-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.concert-info {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.concert-info h2 {
+    color: white;
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.concert-info p {
+    color: #ccc;
+    margin: 0;
+}
+
+.details-button {
+    display: inline-block;
+    background: #1DB954;
+    color: white;
+    padding: 0.8rem 1.5rem;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background 0.3s ease;
+    width: fit-content;
+    margin-top: 1rem;
+}
+
+.details-button:hover {
+    background: #1ed760;
+}
+
+/* Biyografi sayfası için stiller */
+
+.page-hero {
+    position: relative;
+    width: 100%;
+    height: 35vh;
+    margin-top: 70px;  /*Navbar yüksekliği */
+    overflow: hidden;
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    
+    filter: brightness(0.7);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.hero-title {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #fff;
+    font-size: 4rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6); /* Yazıya gölge efekti */
+    margin: 0;
+    padding: 0;
+    z-index: 1;
+}
+
+.slider {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 20px;
+}
+
+.slider img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+
+.slider img:hover {
+    transform: scale(1.05);
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    max-width: 90%;
+    max-height: 90vh;
+    position: relative;
+}
+
+.modal-content img {
+    max-width: 100%;
+    max-height: 90vh;
+    object-fit: contain;
+}
+
+.close-button {
+    position: absolute;
+    top: -40px;
+    right: 0;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 5px;
+}
+
+.close-button:hover {
+    color: #ddd;
+}
+
+/* İletişim sayfası için ek stiller */
+.contact-section {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.contact-form {
+    background: #111;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(255,255,255,0.1),
+                0 0 30px rgba(255,255,255,0.05),
+                0 0 45px rgba(255,255,255,0.025);
+    color: #fff;
+}
+
+#map {
+    width: 100%;
+    height: 400px;
+    margin: 20px 0;
+    border-radius: 10px;
+}
+
+.contact-form .form-control {
+    background-color: #222;
+    border-color: #333;
+    color: #fff;
+}
+
+.contact-form .form-control:focus {
+    background-color: #333;
+    border-color: #444;
+    color: #fff;
+}
+
+.contact-form .btn-primary {
+    background-color: #c51162;
+    border-color: #c51162;
+}
+
+.contact-form .btn-primary:hover {
+    background-color: #950c4d;
+    border-color: #950c4d;
+}
+
+/* İletişim sayfası için page-hero margin düzeltmesi */
+.page-hero.iletisim {
+    margin-top: 70px;
+}
+
+/* Hero Image Pozisyonları - Her sayfa için özel */
+.hero-image.konserler {
+    object-position: center 75%;
+}
+
+.hero-image.haberler {
+    object-position: center 85%;
+}
+
+.hero-image.iletisim {
+    object-position: center 65%;
+}
+
+.hero-image.sagopa {
+    object-position: center 50%;
+}
+
+/* Form Stilleri */
+.form-title {
+    margin-bottom: 2rem;
+    color: #fff;
+    font-size: 1.8rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #fff;
+    font-size: 1rem;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.8rem;
+    background-color: #222;
+    border: 1px solid #333;
+    border-radius: 5px;
+    color: #fff;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    background-color: #333;
+    border-color: #444;
+    box-shadow: 0 0 0 2px rgba(255,255,255,0.1);
+}
+
+.submit-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.5rem;
+    background-color: #c51162;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.submit-button:hover {
+    background-color: #950c4d;
+}
+
+.submit-button i {
+    font-size: 1rem;
+}
+
+/* İletişim Formu Container */
+.contact-form {
+    background: #111;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(255,255,255,0.1),
+                0 0 30px rgba(255,255,255,0.05),
+                0 0 45px rgba(255,255,255,0.025);
+}
+
